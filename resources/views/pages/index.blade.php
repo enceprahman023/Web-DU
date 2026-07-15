@@ -1,19 +1,6 @@
-<html lang="en">
 @extends('layouts.main')
-@section('title', 'Home')
+@section('title', 'Pondok Pesantren Darul Ulum | Ciwidey Pasirjambu')
 @section('content')
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pondok Pesantren Darul Ulum | Ciwidey Pasirjambu</title>
-    <!--Link Boostrap  -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- link Css -->
-    <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}">
-</head>
-<body>
   <!-- Awal Hero Section  -->
   @if(isset($heroSlides) && $heroSlides->count() > 0)
         <div id="carouselExampleCaptions" class="carousel slide">
@@ -514,6 +501,4 @@
 
 <!-- Bootstrap JS Bundle (sudah include Popper) -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-</body>
 @endsection
-</html>
