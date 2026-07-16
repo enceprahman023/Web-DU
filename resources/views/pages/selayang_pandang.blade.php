@@ -4,38 +4,50 @@
 
 @section('content')
 
-<section class="sarana py-5">
+<section class="py-5" style="background-color: #f8fafc;">
   <div class="container">
 
-    <h2 class="text-center mb-4 fw-bold">Selayang Pandang</h2>
-    <p class="text-center mb-5 text-muted">
-      Selayang pandang mengenai sejarah, profil, dan perkembangan Pondok Pesantren Darul Ulum.
-    </p>
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-dark mb-3">Selayang Pandang</h2>
+      <div class="mx-auto" style="width: 80px; height: 4px; background: linear-gradient(90deg, #0d6efd 0%, #6610f2 100%); border-radius: 2px;"></div>
+      <p class="text-muted mt-3 max-width-600 mx-auto">
+        Selayang pandang mengenai sejarah, profil, dan perkembangan Pondok Pesantren Darul Ulum.
+      </p>
+    </div>
 
-    <div class="row g-4 justify-content-center">
+    <div class="selayang-content">
       @if(isset($selayangItems) && $selayangItems->count() > 0)
-        @foreach($selayangItems as $item)
-          <div class="col-md-4">
-            <div class="card shadow-sm border-0 h-100 transition-hover-card" style="border-radius: 12px; overflow: hidden; background: #ffffff; border-top: 4px solid var(--bs-primary, #0d6efd) !important;">
-              @if($item->image)
-                <img src="{{ asset('storage/' . $item->image) }}" class="card-img-top" alt="{{ $item->title }}" style="height: 200px; object-fit: cover; border-bottom: 2px solid #eef2f3;">
-              @else
-                <div class="bg-light card-img-top d-flex align-items-center justify-content-center text-muted" style="height: 200px; border-bottom: 2px solid #eef2f3;">
-                  <i class="fas fa-image fa-2x"></i>
-                </div>
-              @endif
-              <div class="card-body text-center p-4">
-                <h5 class="card-title fw-bold text-dark mb-2" style="font-size: 1.15rem; letter-spacing: 0.5px;">{{ $item->title }}</h5>
-                <!-- Garis pembatas (divider) cantik -->
-                <div class="mx-auto my-3" style="width: 40px; height: 3px; background-color: var(--bs-primary, #0d6efd); border-radius: 2px; opacity: 0.85;"></div>
-                <p class="card-text text-muted small mb-0" style="line-height: 1.6;">{{ $item->content }}</p>
+        @foreach($selayangItems as $index => $item)
+          <div class="row align-items-center py-4 mb-5 {{ $index % 2 !== 0 ? 'flex-md-row-reverse' : '' }}">
+            
+            <!-- Teks -->
+            <div class="col-md-6 {{ $index % 2 !== 0 ? 'ps-md-5' : 'pe-md-5' }} mb-4 mb-md-0">
+              <h3 class="fw-bold text-dark mb-3" style="font-size: 1.8rem; letter-spacing: -0.5px;">
+                {{ $item->title }}
+              </h3>
+              <div class="text-secondary" style="line-height: 1.8; font-size: 1.05rem; text-align: justify; white-space: pre-line;">
+                {{ $item->content }}
               </div>
             </div>
+
+            <!-- Foto -->
+            <div class="col-md-6 text-center">
+              @if($item->image)
+                <div class="position-relative d-inline-block rounded-4 overflow-hidden shadow-lg" style="transition: transform 0.3s ease; max-width: 100%;">
+                  <img src="{{ asset('storage/' . $item->image) }}" class="img-fluid rounded-4" alt="{{ $item->title }}" style="max-height: 380px; width: 100%; object-fit: cover; transition: transform 0.5s ease;">
+                </div>
+              @else
+                <div class="bg-light rounded-4 d-flex align-items-center justify-content-center text-muted border shadow-sm mx-auto" style="height: 300px; max-width: 450px; width: 100%;">
+                  <i class="fas fa-image fa-3x"></i>
+                </div>
+              @endif
+            </div>
+
           </div>
         @endforeach
       @else
-        <div class="col-12 text-center text-muted py-5 bg-white rounded shadow-sm border border-light">
-          <i class="fas fa-cubes fa-3x mb-3 text-black-50"></i>
+        <div class="text-center text-muted py-5 bg-white rounded-4 shadow-sm border border-light">
+          <i class="fas fa-newspaper fa-3x mb-3 text-black-50"></i>
           <h5>Selayang Pandang Belum Tersedia</h5>
           <p class="mb-0">Informasi selayang pandang belum ditambahkan oleh administrator.</p>
         </div>
@@ -44,5 +56,16 @@
 
   </div>
 </section>
+
+<!-- CSS Kustom untuk Efek Hover Premium -->
+<style>
+  .selayang-content .row .position-relative:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  }
+  .selayang-content .row .position-relative:hover img {
+    transform: scale(1.03);
+  }
+</style>
 
 @endsection
