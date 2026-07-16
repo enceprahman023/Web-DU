@@ -10,9 +10,6 @@
     <div class="text-center mb-5">
       <h2 class="fw-bold text-dark mb-3">Selayang Pandang</h2>
       <div class="mx-auto" style="width: 80px; height: 4px; background: linear-gradient(90deg, #0d6efd 0%, #6610f2 100%); border-radius: 2px;"></div>
-      <p class="text-muted mt-3 max-width-600 mx-auto">
-        Selayang pandang mengenai sejarah, profil, dan perkembangan Pondok Pesantren Darul Ulum.
-      </p>
     </div>
 
     <div class="selayang-content">
@@ -22,9 +19,10 @@
             
             <!-- Teks -->
             <div class="col-md-6 {{ $index % 2 !== 0 ? 'ps-md-5' : 'pe-md-5' }} mb-4 mb-md-0">
-              <h3 class="fw-bold text-dark mb-3" style="font-size: 1.8rem; letter-spacing: -0.5px;">
+              <h3 class="fw-bold text-dark mb-2" style="font-size: 1.8rem; letter-spacing: -0.5px;">
                 {{ $item->title }}
               </h3>
+              <div class="mb-4" style="width: 60px; height: 3px; background: linear-gradient(90deg, #0d6efd 0%, #6610f2 100%); border-radius: 2px;"></div>
               <div class="text-secondary" style="line-height: 1.8; font-size: 1.05rem; text-align: justify; white-space: pre-line;">
                 {{ $item->content }}
               </div>
