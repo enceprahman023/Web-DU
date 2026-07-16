@@ -7,7 +7,7 @@
 <section class="sarana py-5">
   <div class="container">
 
-    <h2 class="text-center mb-4 fw-bold">Sarana & Prasarana</h2>
+    <h2 class="text-center mb-4 fw-bold">Data Lembaga</h2>
     <p class="text-center mb-5 text-muted">
       Fasilitas yang menunjang kenyamanan, pendidikan, dan pembinaan santri di Darul Ulum Boarding School.
     </p>
@@ -36,8 +36,8 @@
       @else
         <div class="col-12 text-center text-muted py-5 bg-white rounded shadow-sm border border-light">
           <i class="fas fa-cubes fa-3x mb-3 text-black-50"></i>
-          <h5>Sarana & Prasarana Belum Tersedia</h5>
-          <p class="mb-0">Data sarana dan prasarana belum ditambahkan oleh administrator.</p>
+          <h5>Data Lembaga Belum Tersedia</h5>
+          <p class="mb-0">Data lembaga belum ditambahkan oleh administrator.</p>
         </div>
       @endif
     </div>

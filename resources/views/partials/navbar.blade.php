@@ -25,7 +25,7 @@
                     <li><a href="{{ url('/visi-misi') }}">Visi & Misi</a></li>
                     <li><a href="{{ url('/sejarah') }}">Sejarah</a></li>
                     <li><a href="{{ url('/program') }}">Program</a></li>
-                    <li><a href="{{ url('/sarana_prasarana') }}">Sarana Prasarana</a></li>
+                    <li><a href="{{ url('/sarana_prasarana') }}">Data Lembaga</a></li>
                     <li><a href="{{ url('/eskul_pesantren') }}">Ekstrakulikuler</a></li>
                     <li><a href="{{ url('/profile_guru') }}">Profile Guru & Staff</a></li>
                 </ul>
