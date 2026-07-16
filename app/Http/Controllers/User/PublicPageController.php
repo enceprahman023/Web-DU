@@ -146,6 +146,20 @@ class PublicPageController extends Controller
     }
 
     /**
+     * Selayang Pandang
+     */
+    public function selayangPandang()
+    {
+        $selayangItems = PageContent::where('page', 'pesantren')
+            ->where('category', 'selayang')
+            ->where('status', 'active')
+            ->orderBy('order')
+            ->get();
+
+        return view('pages.selayang_pandang', compact('selayangItems'));
+    }
+
+    /**
      * Ekstrakurikuler Pesantren
      */
     public function eskulPesantren()

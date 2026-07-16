@@ -63,7 +63,8 @@
                         'sejarah' => ['name' => 'Sejarah Pesantren', 'desc' => 'Bagian-bagian cerita sejarah pesantren (Awal, Perkembangan, Era Modern).', 'type' => 'collection'],
                         'program_image' => ['name' => 'Gambar & Deskripsi Program Harian', 'desc' => 'Gambar/foto utama dan deskripsi pada halaman Program Harian Santri.', 'type' => 'single'],
                         'program' => ['name' => 'Program Harian Santri (Tabel)', 'desc' => 'Baris data tabel program harian (Waktu + Kegiatan + Keterangan).', 'type' => 'collection'],
-                        'sarana' => ['name' => 'Sarana & Prasarana', 'desc' => 'Fasilitas-fasilitas pesantren (Masjid, Asrama, Lapangan, dll).', 'type' => 'collection'],
+                        'sarana' => ['name' => 'Data Lembaga', 'desc' => 'Fasilitas-fasilitas pesantren (Masjid, Asrama, Lapangan, dll).', 'type' => 'collection'],
+                        'selayang' => ['name' => 'Selayang Pandang', 'desc' => 'Informasi/artikel selayang pandang mengenai pesantren.', 'type' => 'collection'],
                         'ekskul_pesantren' => ['name' => 'Ekstrakurikuler Pesantren', 'desc' => 'Daftar kegiatan ekskul santri (Tahfidz, Hadrah, Qiroah).', 'type' => 'collection'],
                         'guru_pesantren' => ['name' => 'Profil Guru Pesantren', 'desc' => 'Daftar nama, jabatan, foto, dan tentang guru pesantren.', 'type' => 'collection']
                     ],

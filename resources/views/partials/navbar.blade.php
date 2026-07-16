@@ -16,7 +16,7 @@
 
         <ul class="nav-links">
             <li><a href="{{ url('/') }}">HOME</a></li>
-            <li><a href="{{ url('/berita') }}">BERITA</a></li>
+            <li><a href="{{ url('/selayang-pandang') }}">SELAYANG PANDANG</a></li>
             <li><a href="{{ url('/ppdb') }}">PPDB</a></li>
 
             <li class="dropdown">
@@ -51,7 +51,13 @@
                 </ul>
             </li>
 
-                <li><a href="{{ url('/#dokumentasi') }}">DOKUMENTASI</a></li>
+            <li class="dropdown">
+                <a href="#">DOKUMENTASI ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="{{ url('/#dokumentasi') }}">Dokumentasi</a></li>
+                    <li><a href="{{ url('/berita') }}">Berita</a></li>
+                </ul>
+            </li>
 
         </ul>
     </nav>
@@ -71,7 +77,7 @@
         </div>
         <ul class="mobile-nav-links">
             <li><a href="{{ url('/') }}">HOME</a></li>
-            <li><a href="{{ url('/berita') }}">BERITA</a></li>
+            <li><a href="{{ url('/selayang-pandang') }}">SELAYANG PANDANG</a></li>
             <li><a href="{{ url('/ppdb') }}">PPDB</a></li>
             
             <li class="mobile-dropdown">
@@ -80,7 +86,7 @@
                     <li><a href="{{ url('/visi-misi') }}">Visi & Misi</a></li>
                     <li><a href="{{ url('/sejarah') }}">Sejarah</a></li>
                     <li><a href="{{ url('/program') }}">Program</a></li>
-                    <li><a href="{{ url('/sarana_prasarana') }}">Sarana Prasarana</a></li>
+                    <li><a href="{{ url('/sarana_prasarana') }}">Data Lembaga</a></li>
                     <li><a href="{{ url('/eskul_pesantren') }}">Ekstrakulikuler</a></li>
                     <li><a href="{{ url('/profile_guru') }}">Profile Guru & Staff</a></li>
                 </ul>
@@ -106,7 +112,13 @@
                 </ul>
             </li>
 
-            <li><a href="{{ url('/#dokumentasi') }}">DOKUMENTASI</a></li>
+            <li class="mobile-dropdown">
+                <a href="javascript:void(0)" class="mobile-dropdown-toggle">DOKUMENTASI <i class="fas fa-chevron-down ms-auto"></i></a>
+                <ul class="mobile-dropdown-menu">
+                    <li><a href="{{ url('/#dokumentasi') }}">Dokumentasi</a></li>
+                    <li><a href="{{ url('/berita') }}">Berita</a></li>
+                </ul>
+            </li>
         </ul>
     </div>
     

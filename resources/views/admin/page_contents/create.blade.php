@@ -184,7 +184,8 @@
             { val: 'sejarah', text: 'Sejarah Pesantren', fields: { title: 'Judul Bab Sejarah', subtitle: '', content: 'Isi Sejarah Detail', extra1: '', extra2: '' } },
             { val: 'program_image', text: 'Gambar & Deskripsi Program Harian', fields: { title: 'Deskripsi Jadwal Harian', subtitle: '', content: '', extra1: '', extra2: '' } },
             { val: 'program', text: 'Program Harian Santri (Tabel)', fields: { title: 'Waktu (e.g. 04:30)', subtitle: 'Nama Kegiatan (e.g. Shalat Subuh)', content: 'Keterangan Kegiatan', extra1: '', extra2: '' } },
-            { val: 'sarana', text: 'Sarana & Prasarana', fields: { title: 'Nama Fasilitas', subtitle: '', content: 'Deskripsi Fasilitas', extra1: '', extra2: '' } },
+            { val: 'sarana', text: 'Data Lembaga', fields: { title: 'Nama Fasilitas', subtitle: '', content: 'Deskripsi Fasilitas', extra1: '', extra2: '' } },
+            { val: 'selayang', text: 'Selayang Pandang', fields: { title: 'Judul Konten', subtitle: '', content: 'Deskripsi / Detail Konten', extra1: '', extra2: '' } },
             { val: 'ekskul_pesantren', text: 'Ekstrakurikuler Pesantren', fields: { title: 'Nama Ekskul', subtitle: '', content: 'Deskripsi Ekskul', extra1: '', extra2: '' } },
             { val: 'guru_pesantren', text: 'Profil Guru Pesantren', fields: { title: 'Nama Lengkap Guru', subtitle: 'Jabatan / Mata Pelajaran', content: '', extra1: 'Email', extra2: 'NIP' } }
         ],

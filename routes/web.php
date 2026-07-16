@@ -38,6 +38,7 @@ Route::get('/ppdb', function () {
 })->name('ppdb');
 
 // Tentang Pesantren Darul Ulum
+Route::get('/selayang-pandang', [\App\Http\Controllers\User\PublicPageController::class, 'selayangPandang'])->name('selayang-pandang');
 Route::get('/visi-misi', [\App\Http\Controllers\User\PublicPageController::class, 'visiMisi'])->name('visi-misi');
 Route::get('/sejarah', [\App\Http\Controllers\User\PublicPageController::class, 'sejarah'])->name('sejarah');
 Route::get('/program', [\App\Http\Controllers\User\PublicPageController::class, 'program'])->name('program');
