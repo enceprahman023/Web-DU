@@ -7,11 +7,6 @@
 <section class="py-5" style="background-color: #f8fafc;">
   <div class="container">
 
-    <div class="text-center mb-5">
-      <h2 class="fw-bold text-dark mb-3">Selayang Pandang</h2>
-      <div class="mx-auto" style="width: 80px; height: 4px; background: linear-gradient(90deg, #0d6efd 0%, #6610f2 100%); border-radius: 2px;"></div>
-    </div>
-
     <div class="selayang-content">
       @if(isset($selayangItems) && $selayangItems->count() > 0)
         @foreach($selayangItems as $index => $item)
