@@ -13,6 +13,10 @@
             <i class="fas fa-arrow-left text-primary transition-arrow"></i>
             <span>Kembali ke Daftar Calon Siswa</span>
         </a>
+        <button onclick="window.print()" class="btn btn-success shadow-sm rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+            <i class="fas fa-print"></i>
+            <span>Cetak Berkas (PDF / Printer)</span>
+        </button>
     </div>
 
     @if(session('success'))
@@ -394,4 +398,235 @@
 
     </div>
 </div>
+
+@php
+    $isImage = function($path) {
+        if (!$path) return false;
+        $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+        return in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'jfif']);
+    };
+@endphp
+
+<!-- ===== PRINT AREA (HIDDEN ON SCREEN, ONLY VISIBLE ON PRINT) ===== -->
+<div id="print-area" class="d-none">
+    <!-- Halaman 1: Formulir Biodata -->
+    <div class="print-page">
+        <!-- Kop Surat -->
+        <div class="d-flex align-items-center justify-content-center pb-3 mb-4" style="border-bottom: 3px double #000;">
+            <img src="{{ asset('assets/img/logodu.png') }}" alt="Logo Ponpes" style="width: 80px; height: auto; margin-right: 20px;">
+            <div class="text-center">
+                <h3 class="fw-bold mb-1" style="font-family: 'Times New Roman', Times, serif; font-size: 1.6rem; letter-spacing: 0.5px; color: #000;">PANITIA PENERIMAAN SANTRI BARU (PPDB)</h3>
+                <h4 class="fw-bold mb-1" style="font-family: 'Times New Roman', Times, serif; font-size: 1.4rem; color: #000;">PONDOK PESANTREN DARUL ULUM</h4>
+                <p class="mb-0 text-muted small" style="font-size: 0.85rem; color: #000 !important;">Jl. Raya Pasirjambu No. KM 30, Pasirjambu, Kec. Pasirjambu, Bandung, Jawa Barat</p>
+                <p class="mb-0 text-muted small" style="font-size: 0.85rem; color: #000 !important;">Website: ponpesdarululumpasirjambubandung.com | Email: darululum@gmail.com</p>
+            </div>
+        </div>
+
+        <h4 class="text-center fw-bold mb-4" style="font-family: 'Times New Roman', Times, serif; text-decoration: underline; color: #000;">FORMULIR PENDAFTARAN SANTRI BARU</h4>
+
+        <div class="row mt-4">
+            <!-- Table data -->
+            <div class="col-8">
+                <table class="table table-bordered table-sm" style="font-size: 0.95rem; border-color: #000; color: #000;">
+                    <tbody>
+                        <tr>
+                            <th width="35%" class="p-2 bg-light text-dark">Nama Lengkap</th>
+                            <td class="p-2 fw-bold text-dark">{{ $pendaftar->name }}</td>
+                        </tr>
+                        <tr>
+                            <th class="p-2 bg-light text-dark">Email</th>
+                            <td class="p-2 text-dark">{{ $pendaftar->email }}</td>
+                        </tr>
+                        <tr>
+                            <th class="p-2 bg-light text-dark">No. Handphone (WA)</th>
+                            <td class="p-2 text-dark">{{ $pendaftar->no_hp ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <th class="p-2 bg-light text-dark">Tempat, Tanggal Lahir</th>
+                            <td class="p-2 text-dark">
+                                {{ $pendaftar->tempat_lahir ?? '-' }}, 
+                                {{ $pendaftar->tanggal_lahir ? \Carbon\Carbon::parse($pendaftar->tanggal_lahir)->format('d F Y') : '-' }}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="p-2 bg-light text-dark">Tingkatan Pilihan</th>
+                            <td class="p-2 fw-semibold text-uppercase text-dark">{{ $pendaftar->tingkatan ?? 'Belum dipilih' }}</td>
+                        </tr>
+                        <tr>
+                            <th class="p-2 bg-light text-dark">Asal Sekolah</th>
+                            <td class="p-2 text-dark">{{ $pendaftar->asal_sekolah ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <th class="p-2 bg-light text-dark">Orang Tua / Wali</th>
+                            <td class="p-2 text-dark">{{ $pendaftar->nama_ortu ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <th class="p-2 bg-light text-dark">Alamat Lengkap</th>
+                            <td class="p-2 text-dark" style="white-space: pre-line;">{{ $pendaftar->alamat ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <th class="p-2 bg-light text-dark">Tanggal Daftar</th>
+                            <td class="p-2 text-dark">{{ $pendaftar->created_at->format('d F Y, H:i') }}</td>
+                        </tr>
+                        <tr>
+                            <th class="p-2 bg-light text-dark">Status Pendaftaran</th>
+                            <td class="p-2 fw-semibold text-dark">{{ $pendaftar->status_pendaftaran }}</td>
+                        </tr>
+                        <tr>
+                            <th class="p-2 bg-light text-dark">Status Keuangan</th>
+                            <td class="p-2 fw-semibold text-dark">{{ $pendaftar->status_pembayaran === 'Lunas' ? 'Lunas / Terverifikasi' : $pendaftar->status_pembayaran }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pas Foto -->
+            <div class="col-4 text-center">
+                <div class="mb-3 fw-bold small text-dark">PAS FOTO (3x4)</div>
+                @if($pendaftar->file_foto && $isImage($pendaftar->file_foto))
+                    <div class="mx-auto" style="width: 140px; height: 185px; border: 2px solid #000; overflow: hidden; background: #fff;">
+                        <img src="{{ asset('storage/' . $pendaftar->file_foto) }}" alt="Pas Foto" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                @else
+                    <div class="mx-auto d-flex align-items-center justify-content-center text-dark border border-dark" style="width: 140px; height: 185px; background: #f8f9fa;">
+                        <div>
+                            <i class="fas fa-user-tie fa-2x d-block mb-2"></i>
+                            <span style="font-size: 0.75rem;" class="fw-semibold">Foto Belum<br>Tersedia</span>
+                        </div>
+                    </div>
+                @endif
+            </div>
+        </div>
+
+        <!-- Tanda Tangan Panitia -->
+        <div class="row mt-5 pt-3">
+            <div class="col-6"></div>
+            <div class="col-6 text-center" style="font-size: 0.95rem; color: #000;">
+                <p class="mb-0">Bandung, {{ \Carbon\Carbon::now()->format('d F Y') }}</p>
+                <p class="fw-bold mb-5">Panitia Penerimaan Santri Baru</p>
+                <br>
+                <p class="mb-0 fw-bold">( ___________________________ )</p>
+                <p class="small">Tanda tangan & Nama Terang</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman 2: Lampiran Kartu Keluarga -->
+    @if($pendaftar->file_kk)
+    <div class="print-page">
+        <h4 class="text-center fw-bold mb-3 pb-2 border-bottom" style="font-family: 'Times New Roman', Times, serif; color: #000; border-color: #000 !important;">LAMPIRAN: KARTU KELUARGA (KK)</h4>
+        <p class="small mb-3" style="color: #000;">Nama Pendaftar: {{ $pendaftar->name }} | No HP/WA: {{ $pendaftar->no_hp ?? '-' }}</p>
+        <div class="text-center py-4 border border-dark rounded bg-white" style="max-height: 850px; overflow: hidden;">
+            @if($isImage($pendaftar->file_kk))
+                <img src="{{ asset('storage/' . $pendaftar->file_kk) }}" alt="Kartu Keluarga" style="max-width: 95%; max-height: 750px; object-fit: contain;">
+            @else
+                <div class="py-5 text-dark">
+                    <i class="fas fa-file-pdf fa-4x mb-3 text-danger"></i>
+                    <h5>Dokumen berupa file PDF</h5>
+                    <p class="mb-0">Format file PDF tidak didukung untuk cetak langsung ke kertas. Silakan buka/unduh file PDF secara terpisah di sistem.</p>
+                </div>
+            @endif
+        </div>
+    </div>
+    @endif
+
+    <!-- Halaman 3: Lampiran Akta Kelahiran -->
+    @if($pendaftar->file_akta)
+    <div class="print-page">
+        <h4 class="text-center fw-bold mb-3 pb-2 border-bottom" style="font-family: 'Times New Roman', Times, serif; color: #000; border-color: #000 !important;">LAMPIRAN: AKTA KELAHIRAN</h4>
+        <p class="small mb-3" style="color: #000;">Nama Pendaftar: {{ $pendaftar->name }} | No HP/WA: {{ $pendaftar->no_hp ?? '-' }}</p>
+        <div class="text-center py-4 border border-dark rounded bg-white" style="max-height: 850px; overflow: hidden;">
+            @if($isImage($pendaftar->file_akta))
+                <img src="{{ asset('storage/' . $pendaftar->file_akta) }}" alt="Akta Kelahiran" style="max-width: 95%; max-height: 750px; object-fit: contain;">
+            @else
+                <div class="py-5 text-dark">
+                    <i class="fas fa-file-pdf fa-4x mb-3 text-danger"></i>
+                    <h5>Dokumen berupa file PDF</h5>
+                    <p class="mb-0">Format file PDF tidak didukung untuk cetak langsung ke kertas. Silakan buka/unduh file PDF secara terpisah di sistem.</p>
+                </div>
+            @endif
+        </div>
+    </div>
+    @endif
+
+    <!-- Halaman 4: Lampiran Ijazah / SKL -->
+    @if($pendaftar->file_ijazah)
+    <div class="print-page">
+        <h4 class="text-center fw-bold mb-3 pb-2 border-bottom" style="font-family: 'Times New Roman', Times, serif; color: #000; border-color: #000 !important;">LAMPIRAN: IJAZAH / SKL</h4>
+        <p class="small mb-3" style="color: #000;">Nama Pendaftar: {{ $pendaftar->name }} | No HP/WA: {{ $pendaftar->no_hp ?? '-' }}</p>
+        <div class="text-center py-4 border border-dark rounded bg-white" style="max-height: 850px; overflow: hidden;">
+            @if($isImage($pendaftar->file_ijazah))
+                <img src="{{ asset('storage/' . $pendaftar->file_ijazah) }}" alt="Ijazah / SKL" style="max-width: 95%; max-height: 750px; object-fit: contain;">
+            @else
+                <div class="py-5 text-dark">
+                    <i class="fas fa-file-pdf fa-4x mb-3 text-danger"></i>
+                    <h5>Dokumen berupa file PDF</h5>
+                    <p class="mb-0">Format file PDF tidak didukung untuk cetak langsung ke kertas. Silakan buka/unduh file PDF secara terpisah di sistem.</p>
+                </div>
+            @endif
+        </div>
+    </div>
+    @endif
+
+    <!-- Halaman 5: Lampiran Bukti Pembayaran -->
+    @if($pendaftar->file_pembayaran)
+    <div class="print-page">
+        <h4 class="text-center fw-bold mb-3 pb-2 border-bottom" style="font-family: 'Times New Roman', Times, serif; color: #000; border-color: #000 !important;">LAMPIRAN: BUKTI PEMBAYARAN</h4>
+        <p class="small mb-3" style="color: #000;">Nama Pendaftar: {{ $pendaftar->name }} | No HP/WA: {{ $pendaftar->no_hp ?? '-' }}</p>
+        <div class="text-center py-4 border border-dark rounded bg-white" style="max-height: 850px; overflow: hidden;">
+            @if($isImage($pendaftar->file_pembayaran))
+                <img src="{{ asset('storage/' . $pendaftar->file_pembayaran) }}" alt="Bukti Pembayaran" style="max-width: 95%; max-height: 750px; object-fit: contain;">
+            @else
+                <div class="py-5 text-dark">
+                    <i class="fas fa-file-pdf fa-4x mb-3 text-danger"></i>
+                    <h5>Dokumen berupa file PDF</h5>
+                    <p class="mb-0">Format file PDF tidak didukung untuk cetak langsung ke kertas. Silakan buka/unduh file PDF secara terpisah di sistem.</p>
+                </div>
+            @endif
+        </div>
+    </div>
+    @endif
+</div>
+
+<!-- CSS Kustom untuk Mode Cetak (Print Mode) -->
+<style>
+@media print {
+    /* Sembunyikan semua elemen default halaman */
+    body * {
+        visibility: hidden !important;
+    }
+    /* Hanya tampilkan area print-area */
+    #print-area, #print-area * {
+        visibility: visible !important;
+    }
+    #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        display: block !important;
+        background: white !important;
+        color: black !important;
+    }
+    /* Atur page break / pembatas halaman kertas */
+    .print-page {
+        page-break-after: always !important;
+        clear: both !important;
+        padding-top: 20px !important;
+    }
+    .print-page:last-child {
+        page-break-after: avoid !important;
+    }
+    /* Matikan bayangan & background berat untuk hemat tinta */
+    .table, tr, td, th {
+        border-color: #000 !important;
+        color: #000 !important;
+    }
+    .bg-light {
+        background-color: #f2f2f2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+</style>
 @endsection
