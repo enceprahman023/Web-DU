@@ -56,7 +56,7 @@ class PPDBController extends Controller
         return view('admin.persyaratan.index', compact('pendaftars'));
     }
 
-    public function show($id)
+    public function show(Request $request, $id)
     {
         $pendaftar = $this->ppdbService->getPendaftarById($id);
         
@@ -65,7 +65,14 @@ class PPDBController extends Controller
             return redirect()->route('admin.ppdb.index')->with('error', 'Data tidak valid.');
         }
 
-        return view('admin.ppdb.show', compact('pendaftar'));
+        // Tentukan URL kembali dinamis berdasarkan referer
+        $backUrl = route('admin.ppdb.index');
+        $referer = $request->headers->get('referer');
+        if ($referer && str_contains($referer, 'persyaratan')) {
+            $backUrl = route('admin.persyaratan.index');
+        }
+
+        return view('admin.ppdb.show', compact('pendaftar', 'backUrl'));
     }
 
     public function verifikasi(Request $request, $id)

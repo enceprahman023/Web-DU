@@ -9,9 +9,9 @@
     
     <!-- Tombol Kembali & Alert -->
     <div class="mb-4 d-flex justify-content-between align-items-center">
-        <a href="{{ route('admin.ppdb.index') }}" class="btn btn-light shadow-sm rounded-pill px-4 py-2 text-secondary fw-semibold btn-back-modern d-inline-flex align-items-center gap-2">
+        <a href="{{ $backUrl ?? route('admin.ppdb.index') }}" class="btn btn-light shadow-sm rounded-pill px-4 py-2 text-secondary fw-semibold btn-back-modern d-inline-flex align-items-center gap-2">
             <i class="fas fa-arrow-left text-primary transition-arrow"></i>
-            <span>Kembali ke Daftar Calon Siswa</span>
+            <span>{{ isset($backUrl) && str_contains($backUrl, 'persyaratan') ? 'Kembali ke Kelola Persyaratan' : 'Kembali ke Daftar Calon Siswa' }}</span>
         </a>
         <button onclick="window.print()" class="btn btn-success shadow-sm rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
             <i class="fas fa-print"></i>
@@ -400,10 +400,10 @@
 </div>
 
 @php
-    $isImage = function($path) {
+    $isPdf = function($path) {
         if (!$path) return false;
         $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
-        return in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'jfif']);
+        return $ext === 'pdf';
     };
 @endphp
 
@@ -483,7 +483,7 @@
             <!-- Pas Foto -->
             <div class="col-4 text-center">
                 <div class="mb-3 fw-bold small text-dark">PAS FOTO (3x4)</div>
-                @if($pendaftar->file_foto && $isImage($pendaftar->file_foto))
+                @if($pendaftar->file_foto)
                     <div class="mx-auto" style="width: 140px; height: 185px; border: 2px solid #000; overflow: hidden; background: #fff;">
                         <img src="{{ asset('storage/' . $pendaftar->file_foto) }}" alt="Pas Foto" style="width: 100%; height: 100%; object-fit: cover;">
                     </div>
@@ -516,72 +516,96 @@
     <div class="print-page">
         <h4 class="text-center fw-bold mb-3 pb-2 border-bottom" style="font-family: 'Times New Roman', Times, serif; color: #000; border-color: #000 !important;">LAMPIRAN: KARTU KELUARGA (KK)</h4>
         <p class="small mb-3" style="color: #000;">Nama Pendaftar: {{ $pendaftar->name }} | No HP/WA: {{ $pendaftar->no_hp ?? '-' }}</p>
-        <div class="text-center py-4 border border-dark rounded bg-white" style="max-height: 850px; overflow: hidden;">
-            @if($isImage($pendaftar->file_kk))
-                <img src="{{ asset('storage/' . $pendaftar->file_kk) }}" alt="Kartu Keluarga" style="max-width: 95%; max-height: 750px; object-fit: contain;">
-            @else
-                <div class="py-5 text-dark">
-                    <i class="fas fa-file-pdf fa-4x mb-3 text-danger"></i>
-                    <h5>Dokumen berupa file PDF</h5>
-                    <p class="mb-0">Format file PDF tidak didukung untuk cetak langsung ke kertas. Silakan buka/unduh file PDF secara terpisah di sistem.</p>
+        <div class="text-center py-4 border border-dark rounded bg-white" style="min-height: 400px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+            @if($isPdf($pendaftar->file_kk))
+                <div class="d-flex flex-column align-items-center justify-content-center p-5 my-3" style="width: 100%; max-width: 500px; border: 2px dashed #ccc; border-radius: 12px; background: #fafafa;">
+                    <i class="fas fa-file-pdf text-danger fa-4x mb-3 animate__animated animate__pulse"></i>
+                    <h5 class="fw-bold text-dark mb-2">DOKUMEN KARTU KELUARGA (KK)</h5>
+                    <span class="badge bg-danger mb-3 px-3 py-2 text-uppercase fw-semibold" style="letter-spacing: 0.5px; font-size: 0.75rem;">Berkas Format PDF</span>
+                    <p class="text-muted text-center mb-4 small" style="line-height: 1.6;">
+                        Dokumen ini diunggah oleh calon santri dalam format PDF. Untuk menjaga kualitas cetak, detail resolusi, dan tata letak dokumen asli, silakan unduh/cetak dokumen secara terpisah melalui tombol "Buka File KK" di panel admin.
+                    </p>
+                    <a href="{{ asset('storage/' . $pendaftar->file_kk) }}" target="_blank" class="btn btn-outline-dark btn-sm rounded-pill px-4 py-2 no-print-btn" style="border: 2px solid #000; color: #000; font-weight: bold; text-decoration: none; display: inline-flex; align-items: center; gap: 2px;">
+                        <i class="fas fa-external-link-alt"></i> <span>Buka File PDF</span>
+                    </a>
                 </div>
+            @else
+                <img src="{{ asset('storage/' . $pendaftar->file_kk) }}" alt="Kartu Keluarga" style="max-width: 95%; max-height: 750px; object-fit: contain;">
             @endif
         </div>
     </div>
     @endif
-
+ 
     <!-- Halaman 3: Lampiran Akta Kelahiran -->
     @if($pendaftar->file_akta)
     <div class="print-page">
         <h4 class="text-center fw-bold mb-3 pb-2 border-bottom" style="font-family: 'Times New Roman', Times, serif; color: #000; border-color: #000 !important;">LAMPIRAN: AKTA KELAHIRAN</h4>
         <p class="small mb-3" style="color: #000;">Nama Pendaftar: {{ $pendaftar->name }} | No HP/WA: {{ $pendaftar->no_hp ?? '-' }}</p>
-        <div class="text-center py-4 border border-dark rounded bg-white" style="max-height: 850px; overflow: hidden;">
-            @if($isImage($pendaftar->file_akta))
-                <img src="{{ asset('storage/' . $pendaftar->file_akta) }}" alt="Akta Kelahiran" style="max-width: 95%; max-height: 750px; object-fit: contain;">
-            @else
-                <div class="py-5 text-dark">
-                    <i class="fas fa-file-pdf fa-4x mb-3 text-danger"></i>
-                    <h5>Dokumen berupa file PDF</h5>
-                    <p class="mb-0">Format file PDF tidak didukung untuk cetak langsung ke kertas. Silakan buka/unduh file PDF secara terpisah di sistem.</p>
+        <div class="text-center py-4 border border-dark rounded bg-white" style="min-height: 400px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+            @if($isPdf($pendaftar->file_akta))
+                <div class="d-flex flex-column align-items-center justify-content-center p-5 my-3" style="width: 100%; max-width: 500px; border: 2px dashed #ccc; border-radius: 12px; background: #fafafa;">
+                    <i class="fas fa-file-pdf text-danger fa-4x mb-3 animate__animated animate__pulse"></i>
+                    <h5 class="fw-bold text-dark mb-2">DOKUMEN AKTA KELAHIRAN</h5>
+                    <span class="badge bg-danger mb-3 px-3 py-2 text-uppercase fw-semibold" style="letter-spacing: 0.5px; font-size: 0.75rem;">Berkas Format PDF</span>
+                    <p class="text-muted text-center mb-4 small" style="line-height: 1.6;">
+                        Dokumen ini diunggah oleh calon santri dalam format PDF. Untuk menjaga kualitas cetak, detail resolusi, dan tata letak dokumen asli, silakan unduh/cetak dokumen secara terpisah melalui tombol "Buka File Akta" di panel admin.
+                    </p>
+                    <a href="{{ asset('storage/' . $pendaftar->file_akta) }}" target="_blank" class="btn btn-outline-dark btn-sm rounded-pill px-4 py-2 no-print-btn" style="border: 2px solid #000; color: #000; font-weight: bold; text-decoration: none; display: inline-flex; align-items: center; gap: 2px;">
+                        <i class="fas fa-external-link-alt"></i> <span>Buka File PDF</span>
+                    </a>
                 </div>
+            @else
+                <img src="{{ asset('storage/' . $pendaftar->file_akta) }}" alt="Akta Kelahiran" style="max-width: 95%; max-height: 750px; object-fit: contain;">
             @endif
         </div>
     </div>
     @endif
-
+ 
     <!-- Halaman 4: Lampiran Ijazah / SKL -->
     @if($pendaftar->file_ijazah)
     <div class="print-page">
         <h4 class="text-center fw-bold mb-3 pb-2 border-bottom" style="font-family: 'Times New Roman', Times, serif; color: #000; border-color: #000 !important;">LAMPIRAN: IJAZAH / SKL</h4>
         <p class="small mb-3" style="color: #000;">Nama Pendaftar: {{ $pendaftar->name }} | No HP/WA: {{ $pendaftar->no_hp ?? '-' }}</p>
-        <div class="text-center py-4 border border-dark rounded bg-white" style="max-height: 850px; overflow: hidden;">
-            @if($isImage($pendaftar->file_ijazah))
-                <img src="{{ asset('storage/' . $pendaftar->file_ijazah) }}" alt="Ijazah / SKL" style="max-width: 95%; max-height: 750px; object-fit: contain;">
-            @else
-                <div class="py-5 text-dark">
-                    <i class="fas fa-file-pdf fa-4x mb-3 text-danger"></i>
-                    <h5>Dokumen berupa file PDF</h5>
-                    <p class="mb-0">Format file PDF tidak didukung untuk cetak langsung ke kertas. Silakan buka/unduh file PDF secara terpisah di sistem.</p>
+        <div class="text-center py-4 border border-dark rounded bg-white" style="min-height: 400px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+            @if($isPdf($pendaftar->file_ijazah))
+                <div class="d-flex flex-column align-items-center justify-content-center p-5 my-3" style="width: 100%; max-width: 500px; border: 2px dashed #ccc; border-radius: 12px; background: #fafafa;">
+                    <i class="fas fa-file-pdf text-danger fa-4x mb-3 animate__animated animate__pulse"></i>
+                    <h5 class="fw-bold text-dark mb-2">DOKUMEN IJAZAH / SKL</h5>
+                    <span class="badge bg-danger mb-3 px-3 py-2 text-uppercase fw-semibold" style="letter-spacing: 0.5px; font-size: 0.75rem;">Berkas Format PDF</span>
+                    <p class="text-muted text-center mb-4 small" style="line-height: 1.6;">
+                        Dokumen ini diunggah oleh calon santri dalam format PDF. Untuk menjaga kualitas cetak, detail resolusi, dan tata letak dokumen asli, silakan unduh/cetak dokumen secara terpisah melalui tombol "Buka File Ijazah" di panel admin.
+                    </p>
+                    <a href="{{ asset('storage/' . $pendaftar->file_ijazah) }}" target="_blank" class="btn btn-outline-dark btn-sm rounded-pill px-4 py-2 no-print-btn" style="border: 2px solid #000; color: #000; font-weight: bold; text-decoration: none; display: inline-flex; align-items: center; gap: 2px;">
+                        <i class="fas fa-external-link-alt"></i> <span>Buka File PDF</span>
+                    </a>
                 </div>
+            @else
+                <img src="{{ asset('storage/' . $pendaftar->file_ijazah) }}" alt="Ijazah / SKL" style="max-width: 95%; max-height: 750px; object-fit: contain;">
             @endif
         </div>
     </div>
     @endif
-
+ 
     <!-- Halaman 5: Lampiran Bukti Pembayaran -->
     @if($pendaftar->file_pembayaran)
     <div class="print-page">
         <h4 class="text-center fw-bold mb-3 pb-2 border-bottom" style="font-family: 'Times New Roman', Times, serif; color: #000; border-color: #000 !important;">LAMPIRAN: BUKTI PEMBAYARAN</h4>
         <p class="small mb-3" style="color: #000;">Nama Pendaftar: {{ $pendaftar->name }} | No HP/WA: {{ $pendaftar->no_hp ?? '-' }}</p>
-        <div class="text-center py-4 border border-dark rounded bg-white" style="max-height: 850px; overflow: hidden;">
-            @if($isImage($pendaftar->file_pembayaran))
-                <img src="{{ asset('storage/' . $pendaftar->file_pembayaran) }}" alt="Bukti Pembayaran" style="max-width: 95%; max-height: 750px; object-fit: contain;">
-            @else
-                <div class="py-5 text-dark">
-                    <i class="fas fa-file-pdf fa-4x mb-3 text-danger"></i>
-                    <h5>Dokumen berupa file PDF</h5>
-                    <p class="mb-0">Format file PDF tidak didukung untuk cetak langsung ke kertas. Silakan buka/unduh file PDF secara terpisah di sistem.</p>
+        <div class="text-center py-4 border border-dark rounded bg-white" style="min-height: 400px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+            @if($isPdf($pendaftar->file_pembayaran))
+                <div class="d-flex flex-column align-items-center justify-content-center p-5 my-3" style="width: 100%; max-width: 500px; border: 2px dashed #ccc; border-radius: 12px; background: #fafafa;">
+                    <i class="fas fa-file-pdf text-danger fa-4x mb-3 animate__animated animate__pulse"></i>
+                    <h5 class="fw-bold text-dark mb-2">BUKTI PEMBAYARAN</h5>
+                    <span class="badge bg-danger mb-3 px-3 py-2 text-uppercase fw-semibold" style="letter-spacing: 0.5px; font-size: 0.75rem;">Berkas Format PDF</span>
+                    <p class="text-muted text-center mb-4 small" style="line-height: 1.6;">
+                        Dokumen ini diunggah oleh calon santri dalam format PDF. Untuk menjaga kualitas cetak, detail resolusi, dan tata letak dokumen asli, silakan unduh/cetak dokumen secara terpisah melalui panel admin.
+                    </p>
+                    <a href="{{ asset('storage/' . $pendaftar->file_pembayaran) }}" target="_blank" class="btn btn-outline-dark btn-sm rounded-pill px-4 py-2 no-print-btn" style="border: 2px solid #000; color: #000; font-weight: bold; text-decoration: none; display: inline-flex; align-items: center; gap: 2px;">
+                        <i class="fas fa-external-link-alt"></i> <span>Buka File PDF</span>
+                    </a>
                 </div>
+            @else
+                <img src="{{ asset('storage/' . $pendaftar->file_pembayaran) }}" alt="Bukti Pembayaran" style="max-width: 95%; max-height: 750px; object-fit: contain;">
             @endif
         </div>
     </div>
@@ -626,6 +650,9 @@
         background-color: #f2f2f2 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+    }
+    .no-print-btn {
+        display: none !important;
     }
 }
 </style>
