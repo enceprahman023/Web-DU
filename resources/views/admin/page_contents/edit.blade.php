@@ -86,6 +86,10 @@
                             <div class="col-md-6" id="wrapper-extra1">
                                 <label for="extra_1" class="form-label fw-bold text-secondary" id="label-extra1">Metadata 1</label>
                                 <input type="text" class="form-control @error('extra_1') is-invalid @enderror" id="extra_1" name="extra_1" value="{{ old('extra_1', $content->extra_1) }}" placeholder="Info tambahan..." style="border-radius: 10px; padding: 12px;">
+                                <select class="form-select" id="extra_1_select" style="border-radius: 10px; padding: 12px; display: none;">
+                                    <option value="dot" {{ old('extra_1', $content->extra_1) === 'dot' ? 'selected' : '' }}>Titik / Bulatan (Bullet)</option>
+                                    <option value="number" {{ old('extra_1', $content->extra_1) === 'number' ? 'selected' : '' }}>Angka / Nomor (Numbered)</option>
+                                </select>
                                 <div class="form-text small text-muted" id="help-extra1"></div>
                                 @error('extra_1')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -199,7 +203,9 @@
             { val: 'kepsek', text: 'Profil Kepala Sekolah', fields: { title: 'Nama Lengkap Kepsek', subtitle: 'Jabatan Kepsek', content: '', extra1: 'Visi Kepsek (Pemisah | jika > 1)', extra2: 'Misi Kepsek (Pemisah | jika > 1)' } },
             { val: 'ekskul_smp', text: 'Ekstrakurikuler SMPIT', fields: { title: 'Nama Ekskul', subtitle: '', content: 'Deskripsi Ekskul', extra1: '', extra2: '' } },
             { val: 'prestasi_smp', text: 'Prestasi SMPIT', fields: { title: 'Nama Prestasi', subtitle: '', content: 'Deskripsi Prestasi', extra1: '', extra2: '' } },
-            { val: 'guru_smp', text: 'Profil Guru SMPIT', fields: { title: 'Nama Lengkap Guru', subtitle: 'Mata Pelajaran', content: '', extra1: 'Email', extra2: 'NIP' } }
+            { val: 'guru_smp', text: 'Profil Guru SMPIT', fields: { title: 'Nama Lengkap Guru', subtitle: 'Mata Pelajaran', content: '', extra1: 'Email', extra2: 'NIP' } },
+            { val: 'kurikulum', text: 'Kurikulum SMPIT', fields: { title: 'Judul Kurikulum', subtitle: '', content: 'Poin-Poin Kurikulum (Tulis per baris)', extra1: 'Jenis List (Tulis: dot ATAU number)', extra2: '' } },
+            { val: 'tenaga_pendidikan', text: 'Tenaga Kependidikan', fields: { title: 'Kelompok/Divisi Staf', subtitle: '', content: 'Poin Nama Staf (Tulis per baris)', extra1: 'Jenis List (Tulis: dot ATAU number)', extra2: '' } }
         ],
         ma: [
             { val: 'hero', text: 'Gambar Banner Atas (Hero)', fields: { title: 'Judul Banner', subtitle: 'Subjudul Banner', content: '', extra1: '', extra2: '' } },
@@ -209,7 +215,9 @@
             { val: 'kepsek', text: 'Profil Kepala Sekolah', fields: { title: 'Nama Lengkap Kepsek', subtitle: 'Jabatan Kepsek', content: '', extra1: 'Visi Kepsek (Pemisah | jika > 1)', extra2: 'Misi Kepsek (Pemisah | jika > 1)' } },
             { val: 'ekskul_ma', text: 'Ekstrakurikuler MA', fields: { title: 'Nama Ekskul', subtitle: '', content: 'Deskripsi Ekskul', extra1: '', extra2: '' } },
             { val: 'prestasi_ma', text: 'Prestasi MA', fields: { title: 'Nama Prestasi', subtitle: '', content: 'Deskripsi Prestasi', extra1: '', extra2: '' } },
-            { val: 'guru_ma', text: 'Profil Guru MA', fields: { title: 'Nama Lengkap Guru', subtitle: 'Mata Pelajaran', content: '', extra1: 'Email', extra2: 'NIP' } }
+            { val: 'guru_ma', text: 'Profil Guru MA', fields: { title: 'Nama Lengkap Guru', subtitle: 'Mata Pelajaran', content: '', extra1: 'Email', extra2: 'NIP' } },
+            { val: 'kurikulum', text: 'Kurikulum MA', fields: { title: 'Judul Kurikulum', subtitle: '', content: 'Poin-Poin Kurikulum (Tulis per baris)', extra1: 'Jenis List (Tulis: dot ATAU number)', extra2: '' } },
+            { val: 'tenaga_pendidikan', text: 'Tenaga Kependidikan', fields: { title: 'Kelompok/Divisi Staf', subtitle: '', content: 'Poin Nama Staf (Tulis per baris)', extra1: 'Jenis List (Tulis: dot ATAU number)', extra2: '' } }
         ]
     };
 
@@ -279,6 +287,19 @@
                     helpText1 = "Masukkan URL Google Maps biasa untuk tombol redirect (misal: https://maps.app.goo.gl/... atau https://google.com/maps/place/...)";
                 }
                 document.getElementById('help-extra1').textContent = helpText1;
+
+                // Toggle select dropdown vs text input for Kurikulum / Tenaga Kependidikan
+                if (catVal === 'kurikulum' || catVal === 'tenaga_pendidikan') {
+                    document.getElementById('extra_1').style.display = 'none';
+                    document.getElementById('extra_1_select').style.display = 'block';
+                    // set default input to select value if empty
+                    if (!document.getElementById('extra_1').value) {
+                        document.getElementById('extra_1').value = document.getElementById('extra_1_select').value;
+                    }
+                } else {
+                    document.getElementById('extra_1').style.display = 'block';
+                    document.getElementById('extra_1_select').style.display = 'none';
+                }
             } else {
                 document.getElementById('wrapper-extra1').style.display = 'none';
             }
@@ -296,7 +317,7 @@
             }
 
             // Exclude images for specific text-only fields
-            const noImageCats = ['misi', 'visi_point', 'program', 'biaya_bulanan', 'biaya_note', 'faq', 'lokasi', 'kontak'];
+            const noImageCats = ['misi', 'visi_point', 'program', 'biaya_bulanan', 'biaya_note', 'faq', 'lokasi', 'kontak', 'kurikulum', 'tenaga_pendidikan'];
             if (noImageCats.includes(catVal) || (pageVal === 'smpit' && catVal === 'visi') || (pageVal === 'ma' && catVal === 'visi')) {
                 document.getElementById('wrapper-image').style.display = 'none';
             } else {
@@ -312,6 +333,11 @@
         // Listeners
         document.getElementById('page').addEventListener('change', updateCategories);
         document.getElementById('category').addEventListener('change', updateFieldLabels);
+
+        // Sync extra_1 input with select values
+        document.getElementById('extra_1_select').addEventListener('change', function() {
+            document.getElementById('extra_1').value = this.value;
+        });
     });
 
     // Image Preview functions

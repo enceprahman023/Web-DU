@@ -76,7 +76,9 @@
                         'kepsek' => ['name' => 'Profil Kepala Sekolah', 'desc' => 'Foto, Nama, Jabatan, serta Visi & Misi Kepala Sekolah.', 'type' => 'single'],
                         'ekskul_smp' => ['name' => 'Ekstrakurikuler SMPIT', 'desc' => 'Daftar kegiatan ekskul siswa SMPIT.', 'type' => 'collection'],
                         'prestasi_smp' => ['name' => 'Prestasi SMPIT', 'desc' => 'Daftar prestasi sekolah & siswa SMPIT.', 'type' => 'collection'],
-                        'guru_smp' => ['name' => 'Profil Guru SMPIT', 'desc' => 'Daftar nama, mata pelajaran, NIP, email, dan foto guru SMPIT.', 'type' => 'collection']
+                        'guru_smp' => ['name' => 'Profil Guru SMPIT', 'desc' => 'Daftar nama, mata pelajaran, NIP, email, dan foto guru SMPIT.', 'type' => 'collection'],
+                        'kurikulum' => ['name' => 'Kurikulum SMPIT', 'desc' => 'Daftar kurikulum pembelajaran SMPIT.', 'type' => 'collection'],
+                        'tenaga_pendidikan' => ['name' => 'Tenaga Kependidikan', 'desc' => 'Daftar staff & tenaga kependidikan SMPIT.', 'type' => 'collection']
                     ],
                     'ma' => [
                         'hero' => ['name' => 'Gambar Banner Atas (Hero)', 'desc' => 'Foto latar belakang banner atas profil MA.', 'type' => 'single'],
@@ -86,7 +88,9 @@
                         'kepsek' => ['name' => 'Profil Kepala Sekolah', 'desc' => 'Foto, Nama, Jabatan, serta Visi & Misi Kepala Sekolah.', 'type' => 'single'],
                         'ekskul_ma' => ['name' => 'Ekstrakurikuler MA', 'desc' => 'Daftar kegiatan ekskul siswa MA.', 'type' => 'collection'],
                         'prestasi_ma' => ['name' => 'Prestasi MA', 'desc' => 'Daftar prestasi sekolah & siswa MA.', 'type' => 'collection'],
-                        'guru_ma' => ['name' => 'Profil Guru MA', 'desc' => 'Daftar nama, mata pelajaran, NIP, email, dan foto guru MA.', 'type' => 'collection']
+                        'guru_ma' => ['name' => 'Profil Guru MA', 'desc' => 'Daftar nama, mata pelajaran, NIP, email, dan foto guru MA.', 'type' => 'collection'],
+                        'kurikulum' => ['name' => 'Kurikulum MA', 'desc' => 'Daftar kurikulum pembelajaran MA.', 'type' => 'collection'],
+                        'tenaga_pendidikan' => ['name' => 'Tenaga Kependidikan', 'desc' => 'Daftar staff & tenaga kependidikan MA.', 'type' => 'collection']
                     ]
                 ];
 

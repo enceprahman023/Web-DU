@@ -299,4 +299,76 @@ class PublicPageController extends Controller
 
         return view('pages.eskul.eskul_ma', compact('eskulItems'));
     }
+
+    /**
+     * Kurikulum SMPIT
+     */
+    public function kurikulumSmp()
+    {
+        $kurikulumItems = PageContent::where('page', 'smpit')
+            ->where('category', 'kurikulum')
+            ->where('status', 'active')
+            ->orderBy('order')
+            ->get();
+
+        return view('pages.kurikulum', [
+            'kurikulumItems' => $kurikulumItems,
+            'title' => 'Kurikulum SMPIT',
+            'sub' => 'Daftar kurikulum pembelajaran SMPIT Darul Ulum'
+        ]);
+    }
+
+    /**
+     * Kurikulum MA
+     */
+    public function kurikulumMa()
+    {
+        $kurikulumItems = PageContent::where('page', 'ma')
+            ->where('category', 'kurikulum')
+            ->where('status', 'active')
+            ->orderBy('order')
+            ->get();
+
+        return view('pages.kurikulum', [
+            'kurikulumItems' => $kurikulumItems,
+            'title' => 'Kurikulum MA',
+            'sub' => 'Daftar kurikulum pembelajaran MA Darul Ulum'
+        ]);
+    }
+
+    /**
+     * Tenaga Kependidikan SMPIT
+     */
+    public function tendikSmp()
+    {
+        $kurikulumItems = PageContent::where('page', 'smpit')
+            ->where('category', 'tenaga_pendidikan')
+            ->where('status', 'active')
+            ->orderBy('order')
+            ->get();
+
+        return view('pages.kurikulum', [
+            'kurikulumItems' => $kurikulumItems,
+            'title' => 'Tenaga Kependidikan SMPIT',
+            'sub' => 'Daftar tenaga kependidikan dan staff SMPIT Darul Ulum'
+        ]);
+    }
+
+    /**
+     * Tenaga Kependidikan MA
+     */
+    public function tendikMa()
+    {
+        $kurikulumItems = PageContent::where('page', 'ma')
+            ->where('category', 'tenaga_pendidikan')
+            ->where('status', 'active')
+            ->orderBy('order')
+            ->get();
+
+        return view('pages.kurikulum', [
+            'kurikulumItems' => $kurikulumItems,
+            'title' => 'Tenaga Kependidikan MA',
+            'sub' => 'Daftar tenaga kependidikan dan staff MA Darul Ulum'
+        ]);
+    }
 }

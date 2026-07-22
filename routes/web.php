@@ -51,12 +51,16 @@ Route::get('/profile_smp', [\App\Http\Controllers\User\PublicPageController::cla
 Route::get('/guru_smp', [\App\Http\Controllers\User\PublicPageController::class, 'guruSmp'])->name('guru_smp');
 Route::get('/prestasi_smp', [\App\Http\Controllers\User\PublicPageController::class, 'prestasiSmp'])->name('prestasi_smp');
 Route::get('/eskul_smp', [\App\Http\Controllers\User\PublicPageController::class, 'eskulSmp'])->name('eskul_smp');
+Route::get('/kurikulum_smp', [\App\Http\Controllers\User\PublicPageController::class, 'kurikulumSmp'])->name('kurikulum_smp');
+Route::get('/tendik_smp', [\App\Http\Controllers\User\PublicPageController::class, 'tendikSmp'])->name('tendik_smp');
 
 // Tentang MA
 Route::get('/profile_ma', [\App\Http\Controllers\User\PublicPageController::class, 'profileMa'])->name('profile_ma');
 Route::get('/guru_ma', [\App\Http\Controllers\User\PublicPageController::class, 'guruMa'])->name('guru_ma');
 Route::get('/prestasi_ma', [\App\Http\Controllers\User\PublicPageController::class, 'prestasiMa'])->name('prestasi_ma');
 Route::get('/eskul_ma', [\App\Http\Controllers\User\PublicPageController::class, 'eskulMa'])->name('eskul_ma');
+Route::get('/kurikulum_ma', [\App\Http\Controllers\User\PublicPageController::class, 'kurikulumMa'])->name('kurikulum_ma');
+Route::get('/tendik_ma', [\App\Http\Controllers\User\PublicPageController::class, 'tendikMa'])->name('tendik_ma');
 
 // ==================== AUTHENTICATION ROUTES MANUAL ====================
 

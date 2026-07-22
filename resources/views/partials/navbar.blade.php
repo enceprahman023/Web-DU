@@ -38,6 +38,8 @@
                     <li><a href="{{ url('/guru_smp') }}">Guru</a></li>
                     <li><a href="{{ url('/prestasi_smp') }}">Prestasi</a></li>
                     <li><a href="{{ url('/eskul_smp') }}">Ekstrakurikuler</a></li>
+                    <li><a href="{{ url('/kurikulum_smp') }}">Kurikulum</a></li>
+                    <li><a href="{{ url('/tendik_smp') }}">Tenaga Kependidikan</a></li>
                 </ul>
             </li>
 
@@ -48,6 +50,8 @@
                     <li><a href="{{ url('/guru_ma') }}">Guru</a></li>
                     <li><a href="{{ url('/prestasi_ma') }}">Prestasi</a></li>
                     <li><a href="{{ url('/eskul_ma') }}">Ekstrakurikuler</a></li>
+                    <li><a href="{{ url('/kurikulum_ma') }}">Kurikulum</a></li>
+                    <li><a href="{{ url('/tendik_ma') }}">Tenaga Kependidikan</a></li>
                 </ul>
             </li>
 
@@ -99,6 +103,8 @@
                     <li><a href="{{ url('/guru_smp') }}">Guru</a></li>
                     <li><a href="{{ url('/prestasi_smp') }}">Prestasi</a></li>
                     <li><a href="{{ url('/eskul_smp') }}">Ekstrakurikuler</a></li>
+                    <li><a href="{{ url('/kurikulum_smp') }}">Kurikulum</a></li>
+                    <li><a href="{{ url('/tendik_smp') }}">Tenaga Kependidikan</a></li>
                 </ul>
             </li>
 
@@ -109,6 +115,8 @@
                     <li><a href="{{ url('/guru_ma') }}">Guru</a></li>
                     <li><a href="{{ url('/prestasi_ma') }}">Prestasi</a></li>
                     <li><a href="{{ url('/eskul_ma') }}">Ekstrakurikuler</a></li>
+                    <li><a href="{{ url('/kurikulum_ma') }}">Kurikulum</a></li>
+                    <li><a href="{{ url('/tendik_ma') }}">Tenaga Kependidikan</a></li>
                 </ul>
             </li>
 
