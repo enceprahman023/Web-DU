@@ -78,13 +78,13 @@
         @foreach($keunggulanItems as $item)
           <div class="col-md-6 d-flex">
             @if($item->image)
-              <img src="{{ asset('storage/' . $item->image) }}" class="rounded me-3" alt="{{ $item->title }}" style="width:100px; height:80px; object-fit:cover;">
+              <img src="{{ asset('storage/' . $item->image) }}" class="rounded me-3" alt="{{ $item->title }}" style="width:100px; height:80px; object-fit:cover; flex-shrink: 0; min-width: 100px; min-height: 80px;">
             @else
-              <div class="bg-light rounded me-3 d-flex align-items-center justify-content-center text-muted border" style="width:100px; height:80px; min-width: 100px;"><i class="fas fa-image"></i></div>
+              <div class="bg-light rounded me-3 d-flex align-items-center justify-content-center text-muted border" style="width:100px; height:80px; min-width: 100px; min-height: 80px; flex-shrink: 0;"><i class="fas fa-image"></i></div>
             @endif
             <div>
               <h5 class="fw-bold">{{ $item->title }}</h5>
-              <p class="mb-0">{{ $item->content }}</p>
+              <p class="mb-0" style="text-align: justify;">{{ $item->content }}</p>
             </div>
           </div>
         @endforeach
@@ -103,17 +103,17 @@
         @foreach($infoBiayaItems as $item)
           <div class="col-md-6 d-flex mb-3">
             @if($item->image)
-              <img src="{{ asset('storage/' . $item->image) }}" class="rounded me-3" alt="{{ $item->title }}" style="width:100px; height:80px; object-fit:cover;">
+              <img src="{{ asset('storage/' . $item->image) }}" class="rounded me-3" alt="{{ $item->title }}" style="width:100px; height:80px; object-fit:cover; flex-shrink: 0; min-width: 100px; min-height: 80px;">
             @else
-              <div class="bg-light rounded me-3 d-flex align-items-center justify-content-center text-muted border" style="width:100px; height:80px; min-width: 100px;"><i class="fas fa-image"></i></div>
+              <div class="bg-light rounded me-3 d-flex align-items-center justify-content-center text-muted border" style="width:100px; height:80px; min-width: 100px; min-height: 80px; flex-shrink: 0;"><i class="fas fa-image"></i></div>
             @endif
             <div>
               <h5 class="fw-bold">{{ $item->title }}</h5>
               @if($item->extra_1)
-                <p class="mb-1">{{ $item->content }}</p>
+                <p class="mb-1" style="text-align: justify;">{{ $item->content }}</p>
                 <a href="{{ $item->extra_1 }}" class="btn btn-sm btn-primary" target="_blank">Download Brosur</a>
               @else
-                <p class="mb-0">{{ $item->content }}</p>
+                <p class="mb-0" style="text-align: justify;">{{ $item->content }}</p>
               @endif
             </div>
           </div>
