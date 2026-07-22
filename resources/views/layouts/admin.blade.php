@@ -13,6 +13,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}">
     
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
     <style>
         /* Additional inline styles if needed */
         body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
@@ -157,8 +160,8 @@
         <aside class="admin-sidebar">
             <!-- Logo Sekolah -->
             <div class="school-brand">
-                <div class="school-logo">
-                    <i class="fas fa-school"></i>
+                <div class="school-logo" style="background: white; border: 2px solid rgba(255,255,255,0.2);">
+                    <img src="{{ asset('assets/img/logodu.png') }}" alt="Logo" style="width: 80%; height: 80%; object-fit: contain;">
                 </div>
                 <div class="school-name">PPDB DARUL ULUM</div>
                 <div class="school-subtitle">Darul Ulum Boarding School</div>
@@ -379,6 +382,40 @@
                 const successModal = new bootstrap.Modal(successModalEl);
                 successModal.show();
             }
+
+            // Intercept native confirm dialogs and replace with SweetAlert2
+            document.querySelectorAll('form').forEach(form => {
+                const onsubmitAttr = form.getAttribute('onsubmit');
+                if (onsubmitAttr && onsubmitAttr.includes('confirm(')) {
+                    // Extract the confirm message
+                    const match = onsubmitAttr.match(/confirm\(['"](.*?)['"]\)/);
+                    const message = match ? match[1] : 'Apakah Anda yakin ingin melakukan tindakan ini?';
+                    
+                    // Remove the native onsubmit attribute so it doesn't fire
+                    form.removeAttribute('onsubmit');
+                    
+                    form.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        Swal.fire({
+                            title: 'Konfirmasi Tindakan',
+                            text: message,
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#ef4444',
+                            cancelButtonColor: '#64748b',
+                            confirmButtonText: 'Ya, Lanjutkan!',
+                            cancelButtonText: 'Batal',
+                            customClass: {
+                                popup: 'rounded-4 border-0 shadow-lg'
+                            }
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                form.submit();
+                            }
+                        });
+                    });
+                }
+            });
         });
     </script>
     

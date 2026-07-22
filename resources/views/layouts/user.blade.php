@@ -153,7 +153,7 @@
     <!-- MOBILE HEADER -->
     <header class="mobile-header">
         <div class="mobile-logo">
-            <img src="{{ asset('images/logo.png') }}" onerror="this.src='https://ui-avatars.com/api/?name=Darul+Ulum&color=ffffff&background=0e3d1c'" alt="Logo">
+            <img src="{{ asset('assets/img/logodu.png') }}" alt="Logo">
             <span>PPDB Darul Ulum</span>
         </div>
         <button id="user-mobile-menu-toggle" class="btn btn-link text-white p-0">
@@ -166,7 +166,7 @@
 
         <!-- LOGO AREA -->
         <div class="sidebar-logo">
-            <img src="{{ asset('images/logo.png') }}" onerror="this.src='https://ui-avatars.com/api/?name=Darul+Ulum&color=ffffff&background=0e3d1c'" alt="Logo Sekolah">
+            <img src="{{ asset('assets/img/logodu.png') }}" alt="Logo Sekolah">
             <h3>Darul Ulum</h3>
         </div>
 
