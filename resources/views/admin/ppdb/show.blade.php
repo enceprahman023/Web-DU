@@ -5,7 +5,7 @@
 @section('page-subtitle', 'Verifikasi dokumen dan status pendaftaran calon santri')
 
 @section('content')
-<div class="container-fluid py-4 px-4">
+<div class="container-fluid py-4 px-4 no-print">
     
     <!-- Tombol Kembali & Alert -->
     <div class="mb-4 d-flex justify-content-between align-items-center">
@@ -408,7 +408,7 @@
 @endphp
 
 <!-- ===== PRINT AREA (HIDDEN ON SCREEN, ONLY VISIBLE ON PRINT) ===== -->
-<div id="print-area" class="d-none">
+<div id="print-area" class="print-only">
     <!-- Halaman 1: Formulir Biodata -->
     <div class="print-page">
         <!-- Kop Surat -->
@@ -614,24 +614,66 @@
 
 <!-- CSS Kustom untuk Mode Cetak (Print Mode) -->
 <style>
+/* Sembunyikan print-area dari layar tetapi biarkan browser memuat gambarnya */
+.print-only {
+    position: absolute !important;
+    left: -9999px !important;
+    top: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+}
+
 @media print {
-    /* Sembunyikan semua elemen default halaman */
-    body * {
-        visibility: hidden !important;
+    /* Sembunyikan semua elemen layar bawaan */
+    .no-print, 
+    .no-print *, 
+    .admin-sidebar, 
+    .admin-sidebar *, 
+    .content-header, 
+    .content-header *, 
+    aside, 
+    header, 
+    nav, 
+    footer, 
+    button, 
+    .modal {
+        display: none !important;
+        height: 0 !important;
+        overflow: hidden !important;
     }
-    /* Hanya tampilkan area print-area */
+    
+    /* Reset layout container admin agar area cetak memenuhi halaman */
+    body, 
+    .admin-container, 
+    .admin-content {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: white !important;
+    }
+    
+    /* Tampilkan dan posisikan area cetak di halaman utama */
+    .print-only {
+        position: relative !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        display: block !important;
+    }
+    
     #print-area, #print-area * {
         visibility: visible !important;
     }
+    
     #print-area {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        display: block !important;
         background: white !important;
         color: black !important;
     }
+    
     /* Atur page break / pembatas halaman kertas */
     .print-page {
         page-break-after: always !important;

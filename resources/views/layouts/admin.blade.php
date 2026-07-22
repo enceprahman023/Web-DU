@@ -420,7 +420,14 @@
 
         // Reload page on back button navigation to ensure up-to-date data
         window.addEventListener('pageshow', function(event) {
-            if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+            var historyTraversal = event.persisted || 
+                (typeof window.performance != 'undefined' && (
+                    window.performance.navigation.type === 2 ||
+                    (window.performance.getEntriesByType && 
+                     window.performance.getEntriesByType("navigation")[0] && 
+                     window.performance.getEntriesByType("navigation")[0].type === "back_forward")
+                ));
+            if (historyTraversal) {
                 window.location.reload();
             }
         });
