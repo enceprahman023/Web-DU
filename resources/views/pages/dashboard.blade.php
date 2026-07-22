@@ -28,9 +28,6 @@
         <h2>Selamat Datang, {{ $user->name }}!</h2>
         <p>Anda terdaftar sebagai calon santri baru untuk tingkatan <strong>{{ strtoupper($user->tingkatan) }}</strong> dengan jenis pendaftaran <strong>{{ ucfirst($user->jenis_pendaftaran) }}</strong>.</p>
     </div>
-    <div class="welcome-badge">
-        ID: #{{ str_pad($user->id, 5, '0', STR_PAD_LEFT) }}
-    </div>
 </div>
 
 <div class="dashboard-cards">
