@@ -5,6 +5,44 @@
 @section('page-title', 'Kelola Akun')
 @section('page-subtitle', 'Kelola data akun administrator, staf, dan akun pendaftar siswa (user).')
 
+@push('styles')
+<style>
+    /* Styling responsif untuk tab navigation */
+    .custom-nav-tabs {
+        min-width: 320px;
+    }
+    
+    @media (max-width: 576px) {
+        .card-header-flex {
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+            padding-top: 16px !important;
+        }
+        .card-header-flex > div {
+            flex-direction: column;
+            align-items: stretch !important;
+            gap: 12px !important;
+        }
+        .custom-nav-tabs {
+            min-width: unset !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        .custom-nav-tabs .nav-link {
+            padding: 8px 10px !important;
+            font-size: 0.85rem !important;
+            gap: 4px !important;
+        }
+        .btn-add-account {
+            width: 100% !important;
+            justify-content: center !important;
+            padding-top: 10px !important;
+            padding-bottom: 10px !important;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="container-fluid px-4 py-2">
     
@@ -23,9 +61,9 @@
 
     <div class="card mb-4 border-0 shadow-sm" style="border-radius: 16px; overflow: hidden;">
         <!-- Tab Navigation Header -->
-        <div class="card-header bg-white border-0 pt-4 px-4">
+        <div class="card-header bg-white border-0 pt-4 px-4 card-header-flex">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                <ul class="nav nav-tabs nav-fill border-0 bg-light p-1 flex-grow-1 flex-md-grow-0" style="border-radius: 12px; min-width: 320px;" role="tablist">
+                <ul class="nav nav-tabs nav-fill border-0 bg-light p-1 flex-grow-1 flex-md-grow-0 custom-nav-tabs" style="border-radius: 12px;" role="tablist">
                     <li class="nav-item" role="presentation">
                         <button class="nav-link rounded-pill py-2.5 fw-bold d-flex align-items-center justify-content-center gap-2 border-0 {{ $activeTab == 'admin' ? 'active bg-white shadow-sm text-primary' : 'text-muted' }}" 
                                 onclick="window.location.href='?tab=admin'">
@@ -41,7 +79,7 @@
                 </ul>
 
                 <a href="{{ route('admin.users.create') }}" 
-                   class="btn btn-primary rounded-pill px-4 py-2.5 d-inline-flex align-items-center gap-2 fw-semibold shadow-sm transition-all" style="font-size: 0.9rem;">
+                   class="btn btn-primary rounded-pill px-4 py-2.5 d-inline-flex align-items-center gap-2 fw-semibold shadow-sm transition-all btn-add-account" style="font-size: 0.9rem;">
                     <i class="fas fa-user-plus"></i> 
                     <span>Tambah Akun Baru</span>
                 </a>
