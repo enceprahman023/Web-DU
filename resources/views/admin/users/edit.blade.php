@@ -49,9 +49,14 @@
                             <!-- Password (optional on edit) -->
                             <div class="col-md-6">
                                 <label for="password" class="form-label fw-bold text-secondary">Kata Sandi Baru <small class="text-muted fw-normal">(Kosongkan jika tidak diubah)</small></label>
-                                <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" placeholder="Masukkan sandi baru jika ingin diubah..." style="border-radius: 10px; padding: 12px;">
+                                <div class="position-relative">
+                                    <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" placeholder="Masukkan sandi baru jika ingin diubah..." style="border-radius: 10px; padding: 12px 46px 12px 12px;">
+                                    <button type="button" id="togglePasswordBtn" class="btn border-0 bg-transparent text-secondary position-absolute top-50 end-0 translate-middle-y me-1 px-2" aria-label="Tampilkan atau sembunyikan kata sandi" style="box-shadow: none;">
+                                        <i class="far fa-eye" id="togglePasswordIcon"></i>
+                                    </button>
+                                </div>
                                 @error('password')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
                                 @enderror
                             </div>
 
@@ -170,6 +175,24 @@
     // Run on load
     document.addEventListener('DOMContentLoaded', function() {
         toggleUserFields();
+
+        const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+        const passwordInput = document.getElementById('password');
+        const togglePasswordIcon = document.getElementById('togglePasswordIcon');
+
+        if (togglePasswordBtn && passwordInput && togglePasswordIcon) {
+            togglePasswordBtn.addEventListener('click', function() {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    togglePasswordIcon.classList.remove('fa-eye');
+                    togglePasswordIcon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    togglePasswordIcon.classList.remove('fa-eye-slash');
+                    togglePasswordIcon.classList.add('fa-eye');
+                }
+            });
+        }
     });
 </script>
 @endsection

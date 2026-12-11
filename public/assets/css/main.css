@@ -8,112 +8,230 @@ body {
   font-family: Arial, sans-serif;
 }
 
-/* Navbar */
-.navbar {
+/* ===== NAVBAR & MENU (TEMA LOGO DARUL ULUM) ===== */
+.du-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: #0f3f22;
+  border-bottom: 3px solid #ca8a04;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.14);
+}
+
+.navbar.du-navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #003366;
-  /* biru tua */
-  padding: 10px 40px;
-  color: rgb(226, 211, 211);
-
+  flex-wrap: nowrap;
+  background-color: transparent;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 28px;
+  color: #ffffff;
 }
 
-.logo {
+.logo,
+.du-brand {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
-.logo-text {
+.du-brand-logo {
+  width: 44px;
+  height: 44px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 4px;
   display: flex;
-  flex-direction: column;
-  /* biar teks berjejer ke bawah */
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
 }
 
-.logo-text span {
-  font-size: 20px;
-  font-weight: bold;
-  color: white;
+.du-brand-logo-sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  padding: 3px;
 }
 
-.logo-text .tagline {
-  font-size: 12px;
-  font-style: italic;
-  color: #ffcc00;
-  /* kuning */
+.du-brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .logo img {
   width: 40px;
   height: auto;
   object-fit: contain;
-
 }
 
-.logo span {
-  font-size: 20px;
-  font-weight: bold;
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
 }
 
-.nav-links {
+.logo-text span {
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.logo-text .tagline {
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+  color: #fde047;
+  margin-top: 2px;
+  letter-spacing: 0.02em;
+}
+
+.nav-links,
+.du-nav-links {
   list-style: none;
   display: flex;
-  gap: 20px;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
 }
 
-.nav-links li a {
+.du-nav-links > li {
+  position: relative;
+}
+
+.du-nav-links > li > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   text-decoration: none;
-  color: white;
-  font-size: 16px;
-  transition: 0.3s;
-  padding: 8px 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
 }
 
-.nav-links li a:hover {
-  color: #63625e;
-  /* kuning */
+.du-nav-links > li > a:hover,
+.du-nav-links > li.dropdown:hover > a {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fde047;
 }
 
+.du-nav-links > li > a.active {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #fde047;
+}
+
+.du-chevron {
+  font-size: 10px;
+  opacity: 0.8;
+  transition: transform 0.2s ease;
+}
+
+.du-nav-links > li.dropdown:hover .du-chevron {
+  transform: rotate(180deg);
+}
+
+/* Modern Floating Dropdown Card */
 .dropdown {
   position: relative;
 }
 
-/* Dropdown menu (isi submenu) */
-.dropdown-menu {
-  display: none;
+.dropdown-menu.du-dropdown-menu {
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
   position: absolute;
-  top: 100%;
-  /* muncul tepat di bawah menu induk */
+  top: calc(100% + 6px);
   left: 0;
-  background-color: #0d58b4e8;
-  min-width: 180px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #ca8a04;
+  min-width: 220px;
   list-style: none;
-  padding: 10px 0;
+  padding: 8px;
   margin: 0;
-  border-radius: 5px;
-  z-index: 1000;
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.15);
+  z-index: 1050;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
 
-/* Item di dalam dropdown */
-.dropdown-menu li {
-  padding: 10px 20px;
+/* Invisible hover bridge so cursor never loses hover between trigger & menu */
+.du-nav-links > li.dropdown::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 10px;
 }
 
-.dropdown-menu li a {
-  color: white;
+.dropdown:hover > .dropdown-menu.du-dropdown-menu,
+.dropdown:focus-within > .dropdown-menu.du-dropdown-menu {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdown-menu.du-dropdown-menu li {
+  padding: 0;
+  margin-bottom: 2px;
+}
+
+.dropdown-menu.du-dropdown-menu li:last-child {
+  margin-bottom: 0;
+}
+
+.dropdown-menu.du-dropdown-menu li a {
+  color: #334155;
   text-decoration: none;
-  display: block;
+  display: flex;
+  align-items: center;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background-color 0.18s ease, color 0.18s ease, padding-left 0.18s ease;
 }
 
-.dropdown-menu li a:hover {
-  background-color: #d7e1ebc7;
+.dropdown-menu.du-dropdown-menu li a:hover,
+.dropdown-menu.du-dropdown-menu li a.active {
+  background-color: #f0fdf4;
+  color: #14532d;
+  font-weight: 600;
 }
 
-/* Tampilkan dropdown saat hover */
-.dropdown:hover .dropdown-menu {
-  display: block;
+/* Tombol CTA PPDB di Navbar */
+.du-nav-cta-item {
+  margin-left: 6px;
+}
+
+.du-nav-links > li > a.du-nav-cta {
+  background-color: #eab308;
+  color: #0f172a;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.du-nav-links > li > a.du-nav-cta:hover,
+.du-nav-links > li > a.du-nav-cta.active {
+  background-color: #fde047;
+  color: #0f172a;
 }
 
 /* Header Section */
@@ -193,17 +311,9 @@ html {
 }
 
 /* Improved navbar responsiveness */
-@media (max-width: 768px) {
-  .navbar {
-    padding: 10px 20px;
-  }
-
-  .nav-links {
-    gap: 15px;
-  }
-
-  .nav-links li a {
-    font-size: 14px;
+@media (max-width: 991.98px) {
+  .navbar.du-navbar {
+    padding: 10px 18px;
   }
 }
 
@@ -211,7 +321,7 @@ html {
 header {
   position: sticky;
   top: 0;
-  z-index: 1020;
+  z-index: 1030;
 }
 
 
@@ -609,18 +719,13 @@ body.modal-open {
   }
 }
 
-/* ===== PRE-FOOTER STYLES ===== */
-/* Hover effect untuk tombol sosial media */
-.pre-footer .btn:hover {
-  background-color: #ffd700;
-  color: #1e3c72;
-  transform: scale(1.2);
-  transition: all 0.3s ease;
-}
-
-/* Hover untuk menu link */
-.pre-footer a:hover {
-  color: #ffd700;
+/* ===== PRE-FOOTER STYLES (TEMA LOGO DARUL ULUM) ===== */
+.pre-footer.du-pre-footer {
+  background: #0f3f22 !important;
+  color: #ffffff !important;
+  border-top: 3px solid #ca8a04;
+  padding-top: 3.25rem;
+  padding-bottom: 3.25rem;
 }
 
 /* Styele Visi dan MIsi */
@@ -704,121 +809,148 @@ body.modal-open {
   }
 }
 
-/* CALL */
-/* ===== Pre-footer (override safe tanpa ubah HTML) ===== */
+/* ===== FOOTER & PRE-FOOTER (TEMA LOGO DARUL ULUM) ===== */
 .pre-footer {
-  /* override inline background jika ada (pakai !important) */
-  background: linear-gradient(135deg, #0f1c3f, #345ca6, #5a7cd1) !important;
+  background: #0f3f22 !important;
   color: #fff !important;
   padding-top: 3.25rem;
   padding-bottom: 3.25rem;
 }
 
-/* Make sure bootstrap row lays out columns evenly */
 .pre-footer .row {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  /* push tengah & kanan ke kanan */
   gap: 1.25rem;
 }
 
-/* Logo sizing & alignment (targetkan hanya pre-footer) */
-.pre-footer .d-flex.align-items-center img,
-.pre-footer .logo-sekolah,
-.pre-footer img.img-fluid.me-3 {
-  max-width: 80px;
-  height: auto;
-  display: block;
+.du-footer-logo {
+  width: 64px;
+  height: 64px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
 }
 
-/* School text (keep lines tight) */
+.du-footer-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .pre-footer .school-text p {
   margin: 0;
-  line-height: 1.1;
+  line-height: 1.3;
   color: #ffffff;
 }
 
 .pre-footer .school-text .school-name {
-  font-size: 16px;
-  letter-spacing: 0.2px;
+  font-size: 14.5px;
+  letter-spacing: 0.02em;
 }
 
-/* Tweak the "motto" under the logo block (override mt-5 if present) */
+.pre-footer .school-text .school-loc {
+  font-size: 12.5px;
+  color: #fde047;
+  font-weight: 500;
+}
+
 .pre-footer .motto,
-.pre-footer p.fst-italic,
-.pre-footer p[style*="fst-italic"] {
-  margin-top: 0.6rem !important;
-  font-size: 12px;
-  color: #f0f0f0;
+.pre-footer p.fst-italic {
+  margin-top: 1rem !important;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+  border-left: 2px solid #ca8a04;
+  padding-left: 12px;
 }
 
-/* Menu list styling */
+.du-footer-heading {
+  color: #fde047 !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 14px;
+}
+
+.pre-footer .footer-menu {
+  margin: 0;
+  padding: 0;
+}
+
 .pre-footer .footer-menu li {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
-.pre-footer .footer-menu a,
-.pre-footer a.text-white {
-  color: #ffffff;
+.pre-footer .footer-menu a {
+  color: rgba(255, 255, 255, 0.86);
   text-decoration: none;
-  transition: color 0.2s, transform 0.2s;
+  font-size: 14px;
+  display: inline-block;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.pre-footer .footer-menu a:hover,
-.pre-footer a.text-white:hover {
-  color: #dfe6ff;
-  transform: translateX(3px);
+.pre-footer .footer-menu a:hover {
+  color: #fde047;
+  transform: translateX(4px);
 }
 
-/* Contact headings */
-.pre-footer h5 {
-  color: #ffffff;
-  font-weight: 600;
+.du-footer-contact {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.8px;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 10px;
 }
 
-/* Social buttons — override btn-light defaults in this section */
-.pre-footer .btn.btn-light,
-.pre-footer .social-link,
-.pre-footer a.btn.btn-light {
+.du-footer-contact i {
+  color: #fde047;
+  margin-top: 3px;
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.pre-footer .social-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 36px;
   height: 36px;
-  padding: 0;
-  border-radius: 50%;
-  background-color: #ffffff;
-  color: #1e3c72;
-  box-shadow: none;
-  transition: transform 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   font-size: 14px;
-  line-height: 1;
 }
 
-.pre-footer .btn.btn-light:hover,
-.pre-footer .social-link:hover,
-.pre-footer a.btn.btn-light:hover {
-  transform: translateY(-4px);
-  background-color: #ffd700;
-  color: #1e3c72;
+.pre-footer .social-link:hover {
+  transform: translateY(-2px);
+  background-color: #eab308;
+  border-color: #eab308;
+  color: #0f172a;
 }
 
-/* Reduce left padding added by classes like ps-md-5 on medium screens if it's too big */
 @media (min-width: 768px) {
   .pre-footer .col-md-4.ps-md-5 {
     padding-left: 2rem !important;
-    /* adjust to taste */
   }
 
   .pre-footer .col-md-4.ps-lg-5 {
     padding-left: 2.5rem !important;
-    /* adjust to taste */
   }
 }
 
-/* Ensure columns stay on one row for typical desktop widths */
 @media (min-width: 992px) {
   .pre-footer .col-md-4 {
     flex: 0 0 32%;
@@ -826,7 +958,6 @@ body.modal-open {
   }
 }
 
-/* Mobile tweaks */
 @media (max-width: 767.98px) {
   .pre-footer .row {
     justify-content: center;
@@ -844,39 +975,44 @@ body.modal-open {
     text-align: center !important;
   }
 
-  .pre-footer .col-md-4 .d-flex.align-items-center img {
+  .du-footer-logo {
     margin-right: 0 !important;
     margin-bottom: 0.75rem !important;
   }
 
-  .pre-footer .school-text {
-    text-align: center !important;
-  }
-
+  .pre-footer .school-text,
   .pre-footer .school-text p {
     text-align: center !important;
   }
 
+  .pre-footer .motto,
   .pre-footer p.fst-italic {
     text-align: center !important;
+    border-left: none;
+    padding-left: 0;
   }
 
-  .pre-footer .motto {
-    margin-top: 0.8rem !important;
+  .du-footer-contact {
+    justify-content: center;
+  }
+
+  .du-footer-socials {
+    justify-content: center;
   }
 }
 
-/* Footer */
+/* Footer Bawah */
+.main-footer.du-main-footer,
 .main-footer {
-  background: linear-gradient(135deg, #66ed48, #516dff, #be5ecc);
+  background: #0a2c17;
   color: #ffffff;
-  font-size: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 13.5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .main-footer p {
   margin: 0;
-  color: #f0f0f0;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .main-footer strong {
@@ -885,7 +1021,7 @@ body.modal-open {
 
 .main-footer .small {
   font-size: 12px;
-  color: #dddddd;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* Halaman Sejarah */
@@ -2129,25 +2265,26 @@ body {
 
 /* Akhir Halaman Pppdb */
 
-/* ===== MOBILE NAVIGATION SIDEBAR DRAWER STYLES ===== */
+/* ===== MOBILE NAVIGATION SIDEBAR DRAWER STYLES (TEMA LOGO DARUL ULUM) ===== */
 
 /* Hamburger Button */
 .mobile-menu-btn {
   display: none;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 20px;
   cursor: pointer;
-  padding: 8px;
+  padding: 7px 11px;
   line-height: 1;
   z-index: 101;
-  transition: color 0.3s, transform 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .mobile-menu-btn:hover {
-  color: #ffd700;
-  transform: scale(1.05);
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #fde047;
 }
 
 /* Laci Sidebar Drawer */
@@ -2155,15 +2292,15 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-  width: 285px;
+  width: 290px;
   height: 100vh;
-  background: linear-gradient(180deg, #001a35 0%, #003366 100%);
-  /* Biru tua premium serasi dengan navbar */
-  color: white;
+  background-color: #0f3f22;
+  border-right: 3px solid #ca8a04;
+  color: #ffffff;
   z-index: 10000;
   transform: translateX(-100%);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 5px 0 25px rgba(0, 0, 0, 0.35);
+  box-shadow: 6px 0 28px rgba(0, 0, 0, 0.35);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -2177,53 +2314,51 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 18px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .mobile-sidebar-header .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
-}
-
-.mobile-sidebar-header .logo img {
-  width: 32px;
-  height: auto;
+  gap: 10px;
 }
 
 .mobile-sidebar-header .logo-text span {
-  font-family: 'Inter', sans-serif;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
-  color: white;
+  color: #ffffff;
+}
+
+.mobile-sidebar-header .logo-text .tagline {
+  font-size: 11px;
+  color: #fde047;
 }
 
 .mobile-sidebar-close {
-  background: none;
+  background: rgba(255, 255, 255, 0.1);
   border: none;
-  color: white;
-  font-size: 20px;
+  color: #ffffff;
+  font-size: 16px;
   cursor: pointer;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .mobile-sidebar-close:hover {
-  color: #ff4d4d;
-  background-color: rgba(255, 255, 255, 0.1);
-  transform: rotate(90deg);
+  color: #0f172a;
+  background-color: #fde047;
 }
 
 /* Link Menu */
 .mobile-nav-links {
   list-style: none;
-  padding: 15px 0;
+  padding: 14px 12px;
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -2237,44 +2372,57 @@ body {
 .mobile-nav-links li a {
   display: flex;
   align-items: center;
-  padding: 13px 25px;
-  color: rgba(255, 255, 255, 0.85);
+  padding: 11px 14px;
+  color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
-  border-left: 4px solid transparent;
-  transition: all 0.2s ease;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.mobile-nav-links li a:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: #ffd700;
-  border-left-color: #ffd700;
+.mobile-nav-links li a:hover,
+.mobile-nav-links li a.active {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fde047;
+}
+
+.mobile-nav-links li a.mobile-ppdb-link {
+  background-color: #eab308;
+  color: #0f172a;
+  font-weight: 700;
+  margin: 4px 0 6px 0;
+}
+
+.mobile-nav-links li a.mobile-ppdb-link:hover,
+.mobile-nav-links li a.mobile-ppdb-link.active {
+  background-color: #fde047;
+  color: #0f172a;
 }
 
 /* Accordion Sub-menu */
 .mobile-dropdown-menu {
   display: none;
   list-style: none;
-  padding: 0;
-  background-color: rgba(0, 0, 0, 0.2);
-  border-left: 4px solid rgba(255, 215, 0, 0.3);
+  padding: 4px 0 6px 0;
+  margin: 2px 0 4px 10px;
+  border-left: 2px solid #ca8a04;
 }
 
 .mobile-dropdown-menu li a {
-  padding-left: 45px;
+  padding: 8px 14px 8px 16px;
   font-weight: 500;
   font-size: 13.5px;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .mobile-dropdown.active .mobile-dropdown-menu {
   display: block;
 }
 
-.mobile-dropdown.active>a {
-  color: #ffd700;
-  background-color: rgba(255, 255, 255, 0.03);
+.mobile-dropdown.active > a {
+  color: #fde047;
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 /* Backdrop Overlay */
@@ -2284,8 +2432,8 @@ body {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(3px);
+  background-color: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(2px);
   z-index: 9999;
   opacity: 0;
   pointer-events: none;
@@ -2298,13 +2446,16 @@ body {
 }
 
 /* Media Query Responsivitas Navigasi Halaman Utama */
-@media (max-width: 992px) {
-  .nav-links {
+@media (max-width: 991.98px) {
+  .nav-links,
+  .du-nav-links {
     display: none !important;
   }
 
   .mobile-menu-btn {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
